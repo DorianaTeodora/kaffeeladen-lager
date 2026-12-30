@@ -32,10 +32,19 @@ Der Lagerbestand wird manuell gezählt. Dadurch passiert es, dass:
 
 **Formel:** Meldebestand = Tagesverbrauch × Lieferzeit + Mindestbestand
 
+## Nachbestellprozess (BPMN)
+
+![Nachbestellprozess](docs/nachbestellprozess.png)
+
+Nach jedem Warenausgang wird der Lagerbestand in der Datenbank aktualisiert.
+Ist der **Meldebestand** erreicht, bestellt der Einkauf beim Lieferanten nach.
+Beim Wareneingang wird die Lieferung geprüft; Fehlmengen werden reklamiert.
+Erst danach wird der Bestand erhöht und die Lieferantenrechnung gebucht.
+
 ## Projektstatus
 
 - [x] Projektstruktur und Firmenprofil
-- [ ] BPMN: Nachbestellprozess
+- [X] BPMN: Nachbestellprozess
 - [ ] ER-Modell (n:m)
 - [ ] Datenbank und Testdaten
 - [ ] SQL-Analysen (inkl. ABC-Analyse)
